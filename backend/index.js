@@ -12,6 +12,7 @@ app.use(express.json());
 
 // Rutas
 app.use("/api/templates", require("./routes/templateRoutes"));
+app.use("/api/auth", require("./routes/authRoutes"));
 
 app.get("/", (req, res) => {
   res.json({
