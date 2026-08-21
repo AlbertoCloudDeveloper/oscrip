@@ -2,27 +2,12 @@ const express = require("express");
 
 const router = express.Router();
 
-// Ruta de prueba para iniciar sesión
-router.post("/login", (req, res) => {
-  const { email, password } = req.body;
+const AuthController = require("../controllers/authController");
 
-  // Validación básica de los datos recibidos
-  if (!email || !password) {
-    return res.status(400).json({
-      success: false,
-      message: "Correo electrónico y contraseña son obligatorios."
-    });
-  }
+// Ruta para iniciar sesión
+router.post("/login", AuthController.login);
 
-  // Respuesta temporal para comprobar la comunicación
-  // con la aplicación móvil.
-  return res.status(200).json({
-    success: true,
-    message: "Solicitud de inicio de sesión recibida correctamente.",
-    user: {
-      email: email
-    }
-  });
-});
+// Ruta para registrar un usuario
+router.post("/register", AuthController.register);
 
 module.exports = router;
