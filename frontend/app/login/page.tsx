@@ -1,6 +1,54 @@
 "use client";
 
+import { FormEvent, useState } from "react";
+
 export default function LoginPage() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const [mensaje, setMensaje] = useState("");
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    setMensaje("");
+    setError("");
+
+    try {
+      const response = await fetch(
+        "http://localhost:3001/api/auth/login",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email,
+            password,
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setError(data.message || "Error al iniciar sesión.");
+        return;
+      }
+
+      setMensaje(data.message || "Inicio de sesión exitoso.");
+
+      console.log("Usuario autenticado:", data.user);
+    } catch (error) {
+      console.error("Error al conectar con el servidor:", error);
+
+      setError(
+        "No fue posible conectar con el servidor. Verifica que el backend esté activo."
+      );
+    }
+  };
+
   return (
     <main className="min-h-screen flex items-center justify-center bg-gradient-to-r from-[#7C3AED] to-[#2563EB]">
 
@@ -14,18 +62,24 @@ export default function LoginPage() {
           Inicia sesión en tu cuenta
         </p>
 
-        <form className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4">
 
           <input
             type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             placeholder="Correo electrónico"
             className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
+            required
           />
 
           <input
             type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
             placeholder="Contraseña"
             className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
+            required
           />
 
           <button
@@ -37,9 +91,24 @@ export default function LoginPage() {
 
         </form>
 
+        {mensaje && (
+          <p className="text-green-600 text-center mt-4">
+            {mensaje}
+          </p>
+        )}
+
+        {error && (
+          <p className="text-red-600 text-center mt-4">
+            {error}
+          </p>
+        )}
+
         <p className="text-center text-sm mt-4">
           ¿No tienes cuenta?{" "}
-          <a href="/register" className="text-[#2563EB] font-semibold">
+          <a
+            href="/register"
+            className="text-[#2563EB] font-semibold"
+          >
             Regístrate
           </a>
         </p>
