@@ -2,6 +2,8 @@
   "name": "oscrip-app",
   "main": "expo-router/entry",
   "version": "1.0.0",
+  "author": "Albert-Diaz",
+  "license": "ISC",
   "dependencies": {
     "@expo/ui": "~57.0.9",
     "expo": "~57.0.11",

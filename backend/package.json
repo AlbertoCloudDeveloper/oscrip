@@ -16,7 +16,7 @@
     "api",
     "backend"
   ],
-  "author": "Miguel",
+  "author": "Albert-Diaz",
   "license": "ISC",
   "dependencies": {
     "cors": "^2.8.6",

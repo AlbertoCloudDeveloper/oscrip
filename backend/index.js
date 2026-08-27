@@ -25,8 +25,13 @@ app.get("/", (req, res) => {
     });
 });
 
-const PORT = process.env.PORT || 3001;
+// Ejecución local
+if (require.main === module) {
+    const PORT = process.env.PORT || 3001;
 
-app.listen(PORT, () => {
-    console.log(`🚀 Servidor ejecutándose en http://localhost:${PORT}`);
-});
+    app.listen(PORT, () => {
+        console.log(`🚀 Servidor ejecutándose en http://localhost:${PORT}`);
+    });
+}
+
+module.exports = app;
