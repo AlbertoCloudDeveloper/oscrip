@@ -20,7 +20,7 @@ export default function RegisterPage() {
 
     try {
       const response = await fetch(
-        "http://localhost:3001/api/auth/register",
+        "https://oscrip-backend.vercel.app/api/auth/register",
         {
           method: "POST",
           headers: {
