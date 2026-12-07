@@ -1,4 +1,6 @@
-  export default function Home() {
+import Image from "next/image";
+
+export default function Home() {
   return (
     <main className="bg-[#F3F4F6] min-h-screen">
 
@@ -51,8 +53,17 @@
             </div>
           </div>
 
-          {/* Imagen simulada */}
-          <div className="bg-white/10 h-60 rounded-xl"></div>
+          {/* Imagen principal */}
+          <div className="h-60 rounded-xl overflow-hidden">
+            <Image
+              src="/images/hero-oscrip.png"
+              alt="Plataforma OSCRIP de productos digitales"
+              width={900}
+              height={600}
+              priority
+              className="w-full h-full object-cover"
+            />
+          </div>
 
         </div>
 
