@@ -56,17 +56,18 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Imagen principal */}
-          <div className="h-60 rounded-xl overflow-hidden">
-            <Image
-              src="/images/hero-oscrip.png"
-              alt="Plataforma OSCRIP de productos digitales"
-              width={900}
-              height={600}
-              priority
-              className="w-full h-full object-cover"
-            />
-          </div>
+          {/* Imagen principal - Responsive WebP */}
+        <div className="w-full rounded-xl overflow-hidden">
+          <Image
+            src="/images/hero-oscrip-1200.webp"
+            alt="OSCRIP Web y Móvil"
+            width={1200}
+            height={375}
+            priority
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="w-full h-auto object-contain"
+          />
+        </div>
 
         </div>
 
