@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -7,7 +8,9 @@ export default function Home() {
       {/* NAVBAR */}
       <nav className="bg-gradient-to-r from-[#7C3AED] to-[#2563EB] text-white p-4 flex justify-between items-center">
 
-        <h1 className="text-xl font-bold">OSCRIP</h1>
+        <Link href="/" className="text-xl font-bold">
+          OSCRIP
+        </Link>
 
         <div className="hidden md:flex gap-6">
           <a href="#">Inicio</a>
@@ -69,23 +72,49 @@ export default function Home() {
 
       </section>
 
+
       {/* CATEGORÍAS */}
-      <section className="max-w-6xl mx-auto p-6 grid md:grid-cols-4 gap-6 -mt-10">
+      <section className="max-w-6xl mx-auto p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 -mt-10">
 
         {[
-          "Licencias",
-          "Cursos Online",
-          "Servicios Profesionales",
-          "Software"
+          {
+            nombre: "Licencias",
+            imagen: "/images/categorias/licencias.webp",
+            descripcion: "Licencias y herramientas digitales"
+          },
+          {
+            nombre: "Cursos Online",
+            imagen: "/images/categorias/cursos.webp",
+            descripcion: "Formación y aprendizaje online"
+          },
+          {
+            nombre: "Servicios Profesionales",
+            imagen: "/images/categorias/servicios.webp",
+            descripcion: "Soluciones para tu negocio"
+          },
+          {
+            nombre: "Software",
+            imagen: "/images/categorias/software.webp",
+            descripcion: "Aplicaciones y programas digitales"
+          }
         ].map((item, index) => (
-          <div key={index} className="bg-white p-5 rounded-xl shadow-lg">
 
-            <div className="h-24 bg-gradient-to-r from-[#7C3AED] to-[#2563EB] rounded mb-4"></div>
+          <div key={index} className="bg-white p-5 rounded-xl shadow-lg hover:shadow-xl transition">
 
-            <h3 className="font-bold">{item}</h3>
+            <div className="relative h-32 rounded-lg overflow-hidden mb-4">
+              <Image
+                src={item.imagen}
+                alt={item.nombre}
+                fill
+                sizes="(max-width: 768px) 100vw, 25vw"
+                className="object-cover"
+              />
+            </div>
+
+            <h3 className="font-bold">{item.nombre}</h3>
 
             <p className="text-sm text-gray-500 mb-3">
-              Explora servicios digitales
+              {item.descripcion}
             </p>
 
             <button className="text-[#2563EB] font-semibold">
@@ -97,38 +126,73 @@ export default function Home() {
 
       </section>
 
-      {/* PRODUCTOS DESTACADOS */}
-      <section className="max-w-6xl mx-auto p-6">
+{/* PRODUCTOS DESTACADOS */}
+<section className="max-w-6xl mx-auto p-6">
 
-        <h2 className="text-2xl font-bold mb-6">
-          Productos Destacados
-        </h2>
+  <h2 className="text-2xl font-bold mb-6">
+    Productos Destacados
+  </h2>
 
-        <div className="grid md:grid-cols-4 gap-6">
+  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
 
-          {[1,2,3,4].map((item) => (
-            <div key={item} className="bg-white p-4 rounded-xl shadow">
+    {[
+      {
+        nombre: "Servicio Profesional",
+        imagen: "/images/productos/producto-1.webp",
+        descripcion: "Soluciones profesionales para tu negocio",
+        precio: "$99 USD"
+      },
+      {
+        nombre: "Curso Online",
+        imagen: "/images/productos/producto-2.webp",
+        descripcion: "Aprende nuevas habilidades digitales",
+        precio: "$49 USD"
+      },
+      {
+        nombre: "Licencia Digital",
+        imagen: "/images/productos/producto-3.webp",
+        descripcion: "Herramientas para mejorar tu productividad",
+        precio: "$29 USD"
+      },
+      {
+        nombre: "Software Profesional",
+        imagen: "/images/productos/producto-4.webp",
+        descripcion: "Software para gestionar tus actividades",
+        precio: "$79 USD"
+      }
+    ].map((item, index) => (
 
-              <div className="h-32 bg-gray-200 rounded mb-4"></div>
+      <div key={index} className="bg-white p-4 rounded-xl shadow hover:shadow-lg transition">
 
-              <h3 className="font-bold">Servicio Profesional</h3>
-
-              <p className="text-gray-500 text-sm mb-2">
-                Descripción del servicio
-              </p>
-
-              <p className="font-bold mb-3">$99 USD</p>
-
-              <button className="bg-[#2563EB] text-white px-4 py-2 rounded w-full">
-                Ver Producto
-              </button>
-
-            </div>
-          ))}
-
+        <div className="relative h-40 rounded-lg overflow-hidden mb-4">
+          <Image
+            src={item.imagen}
+            alt={item.nombre}
+            fill
+            sizes="(max-width: 768px) 100vw, 25vw"
+            className="object-cover"
+          />
         </div>
 
-      </section>
+        <h3 className="font-bold">{item.nombre}</h3>
+
+        <p className="text-gray-500 text-sm mb-2">
+          {item.descripcion}
+        </p>
+
+        <p className="font-bold mb-3">{item.precio}</p>
+
+        <button className="bg-[#2563EB] text-white px-4 py-2 rounded w-full hover:bg-[#7C3AED] transition">
+          Ver Producto
+        </button>
+
+      </div>
+    ))}
+
+  </div>
+
+</section>
+
 
       {/* SIDEBAR INFO */}
       <section className="max-w-6xl mx-auto p-6 grid md:grid-cols-3 gap-6">

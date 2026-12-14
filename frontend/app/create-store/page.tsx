@@ -1,6 +1,12 @@
+import Link from "next/link";
+
 export default function CreateStore() {
   return (
     <main className="min-h-screen bg-[#F3F4F6] p-8">
+
+    <Link href="/" className="text-xl font-bold">
+      OSCRIP
+    </Link>
 
       <h1 className="text-3xl font-bold text-center mb-10">
         Elige una plantilla
